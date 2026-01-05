@@ -1,5 +1,3 @@
-import clsx from "clsx";
-
 const Button = ({
   children,
   variant = "primary",
@@ -25,11 +23,12 @@ const Button = ({
     lg: "px-5 py-3 text-base",
   };
 
+  const classes = [base, variants[variant], sizes[size], className]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <button
-      className={clsx(base, variants[variant], sizes[size], className)}
-      {...props}
-    >
+    <button className={classes} {...props}>
       {children}
     </button>
   );
